@@ -5,8 +5,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:rgba(45,111,120,.12);overflow-wrap:break-word}
 svg,img{max-width:100%}
 a:focus-visible,summary:focus-visible{outline:2px solid #E8935A;outline-offset:3px}
-@keyframes dr{to{stroke-dashoffset:0}}
-.dr path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.9s cubic-bezier(.5,0,.2,1) forwards}
+/* Logo da página inicial: desenha, segura, apaga e recomeça (loop) */
+@keyframes dr{
+0%{stroke-dashoffset:1}
+30%{stroke-dashoffset:0}
+72%{stroke-dashoffset:0}
+100%{stroke-dashoffset:-1}
+}
+.dr path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 7s cubic-bezier(.5,0,.2,1) infinite}
 
 /* Transição entre páginas (Chrome, Edge, Safari): a página que sai se dissolve
    e sobe de leve; a nova entra suave de baixo. */
