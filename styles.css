@@ -1,0 +1,27 @@
+body{margin:0}
+html{scroll-behavior:smooth;background:#fff}
+a:hover{opacity:.82}
+a:focus-visible,summary:focus-visible{outline:2px solid #E8935A;outline-offset:3px}
+@keyframes dr{to{stroke-dashoffset:0}}
+.dr path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.9s cubic-bezier(.5,0,.2,1) forwards}
+
+/* Transição entre páginas (Chrome, Edge, Safari): a página que sai se dissolve
+   e sobe de leve; a nova entra suave de baixo. */
+@view-transition{navigation:auto}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+::view-transition-old(root){animation:vt-out .3s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(root){animation:vt-in .6s cubic-bezier(.22,.8,.24,1) .05s both}
+
+/* Alternativa para navegadores sem suporte (ativada por transitions.js) */
+@keyframes pg-in{from{opacity:0;transform:translateY(16px)}}
+.vt-fallback body{animation:pg-in .55s cubic-bezier(.22,.8,.24,1) backwards}
+.vt-fallback body{transition:opacity .28s ease,transform .28s ease}
+.vt-fallback.vt-leaving body{opacity:0;transform:translateY(-10px)}
+
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.dr path{animation:none;stroke-dashoffset:0}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+.vt-fallback body{animation:none;transition:none}
+}
